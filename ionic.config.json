@@ -1,0 +1,7 @@
+{
+  "name": "ToneMatch",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
