@@ -1,20 +1,87 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" scrollY="false" class="no-scroll-content">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <!-- SPLASH SCREEN -->
+  <div *ngIf="showSplash" class="splash-screen">
+    <div class="bg-silk"></div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <!-- Dekorasi Lingkaran -->
+    <div class="splash-deco deco-1"></div>
+    <div class="splash-deco deco-2"></div>
+    <div class="splash-deco deco-3"></div>
+
+    <div class="splash-content animate-fade-in">
+      <div class="logo-circ animate-float">
+        <ion-icon name="color-palette"></ion-icon>
+      </div>
+      <h1 class="splash-title">TonMatch</h1>
+      <p class="splash-sub">ILMU DI BALIK KECANTIKAN KULITMU</p>
+      <p class="splash-desc">Temukan warna yang paling cocok untuk kulitmu dengan teknologi analisis personal kami.</p>
+      <button class="btn-primary splash-btn" (click)="beginAnalysis()">
+        <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+        Mulai Sekarang
+      </button>
+      <p class="splash-footer">KONSULTASI WARNA PERSONAL</p>
+    </div>
   </div>
+
+  <!-- HALAMAN UTAMA (Non-scrollable, Premium Layout) -->
+  <div class="home-wrapper" *ngIf="!showSplash">
+
+    <!-- Top Bar -->
+    <div class="home-header animate-fade-in">
+      <div class="brand-logotype">
+        <ion-icon name="color-palette"></ion-icon>
+        <span>TonMatch</span>
+      </div>
+    </div>
+
+    <!-- Main Content Centered -->
+    <div class="home-main">
+      <div class="hero-image-wrap animate-fade-in" style="animation-delay: 0.1s;">
+        <img src="assets/images/hero.png" alt="Estetika Kosmetik" class="hero-img">
+        <!-- Glass overlay for premium look -->
+        <div class="hero-glass-card">
+          <h1>Kenali Warna<br><span class="text-rose">Sejatimu</span></h1>
+          <p>Analisis AI presisi tinggi untuk menemukan undertone kulit dan warna paling cocok untukmu.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Action -->
+    <div class="home-footer animate-fade-in" style="animation-delay: 0.2s;">
+      <div class="steps-preview">
+        <div class="step-dot"><ion-icon name="color-palette"></ion-icon></div>
+        <div class="step-line"></div>
+        <div class="step-dot"><ion-icon name="color-wand"></ion-icon></div>
+        <div class="step-line"></div>
+        <div class="step-dot"><ion-icon name="shirt"></ion-icon></div>
+      </div>
+      <p class="steps-text">Mulai Analisis 5 Tahap</p>
+      
+      <button class="btn-primary start-btn" (click)="startAnalysis()">
+        Mulai Kuis Sekarang
+        <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Tip Modal Overlay -->
+  <div class="tip-overlay" *ngIf="showTipModal" (click)="hideTip()">
+    <div class="tip-modal" (click)="$event.stopPropagation()">
+      <div class="tip-icon">
+        <ion-icon name="bulb"></ion-icon>
+      </div>
+      <h3>Tips Analisis Terbaik</h3>
+      <ul class="tip-list">
+        <li><ion-icon name="checkmark-circle" class="check-icon"></ion-icon> Hapus seluruh makeup sebelum analisis</li>
+        <li><ion-icon name="checkmark-circle" class="check-icon"></ion-icon> Gunakan cahaya alami siang hari</li>
+        <li><ion-icon name="checkmark-circle" class="check-icon"></ion-icon> Hindari pencahayaan lampu kuning</li>
+        <li><ion-icon name="checkmark-circle" class="check-icon"></ion-icon> Foto wajah dari jarak normal</li>
+        <li><ion-icon name="checkmark-circle" class="check-icon"></ion-icon> Periksa urat nadi di pergelangan tangan</li>
+      </ul>
+      <button class="btn-primary" (click)="hideTip()">Mengerti!</button>
+    </div>
+  </div>
+
 </ion-content>

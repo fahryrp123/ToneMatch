@@ -1,0 +1,286 @@
+<ion-content [fullscreen]="true">
+  <div class="page-container">
+
+    <!-- TOP BAR -->
+    <div class="play-topbar">
+      <div class="back-btn" (click)="goBack()" *ngIf="!showIntro">
+        <ion-icon [name]="(showResult || showRecommendation || currentQuestionIndex > 0) ? 'arrow-back-outline' : 'close-outline'"></ion-icon>
+      </div>
+      <div *ngIf="showIntro" style="width:36px;"></div>
+      <span class="play-brand">TONMATCH</span>
+      <div style="width:36px;"></div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-wrap" *ngIf="!showIntro && !showResult && !showRecommendation && !isCalculating">
+      <div class="progress-track">
+        <div class="progress-fill" [style.width.%]="getProgressWidth()"></div>
+      </div>
+      <div class="progress-info">
+        <span>Kuis Analisis</span>
+        <span>{{ currentQuestionIndex + 1 }} dari {{ questions.length }}</span>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         INTRO KUIS (Scrollable Info)
+         ═══════════════════════════════ -->
+    <div class="intro-section" *ngIf="showIntro">
+      <div class="section-heading animate-fade-in" style="margin-top: 10px; margin-bottom: 30px;">
+        <h2>Panduan TonMatch</h2>
+        <span class="scroll-txt">BACA SEBELUM MEMULAI</span>
+      </div>
+
+      <div class="features-list animate-fade-in" style="animation-delay: 0.1s;">
+        <!-- Feature 1: Seasonal -->
+        <div class="soft-card f-card">
+          <ion-icon name="sparkles" class="f-icon"></ion-icon>
+          <h3>Kecerdasan Musim</h3>
+          <p class="text-muted">Algoritma kami mengidentifikasi musimmu—Spring, Summer, Autumn, atau Winter—untuk membantu menemukan lemari pakaian yang ideal.</p>
+        </div>
+
+        <!-- Kartu Fitur Kecil -->
+        <div class="small-cards-row">
+          <div class="soft-card f-card small-card pink-tint" style="grid-column: span 2;">
+            <ion-icon name="shirt-outline" class="f-icon small rose"></ion-icon>
+            <h4>Kurasi Lemari</h4>
+            <p class="text-muted small">Dapatkan rekomendasi pakaian terbaik.</p>
+          </div>
+        </div>
+
+        <div class="soft-card f-card small-card accent-tint" style="margin-top: 16px;">
+          <ion-icon name="sparkles-outline" class="f-icon small rose"></ion-icon>
+          <h4>Harmoni Makeup</h4>
+          <p class="text-muted small">Jangan pernah salah beli foundation lagi dengan teknologi pencocokan presisi kami.</p>
+        </div>
+
+        <!-- Kartu Langkah -->
+        <div class="steps-card soft-card" style="margin-top: 20px;">
+          <h3>Cara Kerja Kuis TonMatch</h3>
+          <div class="step-item">
+            <div class="step-num">01</div>
+            <div class="step-text">
+              <h4>Analisis Mendalam</h4>
+              <p class="text-muted">Jawab 5 pertanyaan mendalam tentang urat nadi, reaksi kulit, dan rona fisikmu.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">02</div>
+            <div class="step-text">
+              <h4>Perhitungan Skor Otomatis</h4>
+              <p class="text-muted">Sistem kami akan mengakumulasi jawabanmu secara akurat.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">03</div>
+            <div class="step-text">
+              <h4>Terima Rekomendasi Personal</h4>
+              <p class="text-muted">Dapatkan panduan lengkap warna pakaian, makeup & aksesori.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quote Card -->
+        <div class="quote-card">
+          <ion-icon name="heart" class="quote-mark"></ion-icon>
+          <p class="quote-txt">"Warna terbaik di dunia adalah warna yang terlihat bagus padamu."</p>
+          <span class="quote-author">— COCO CHANEL</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" style="margin: 30px 0 40px;" (click)="startQuiz()">
+        Mulai Menjawab Pertanyaan
+        <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+      </button>
+    </div>
+
+    <!-- ═══════════════════════════════
+         LAYAR KALKULASI (LOADING)
+         ═══════════════════════════════ -->
+    <div class="calc-screen" *ngIf="isCalculating">
+      <div class="calc-spinner">
+        <ion-icon name="color-palette-outline"></ion-icon>
+      </div>
+      <h2 class="calc-title">Menganalisa...</h2>
+      <p class="calc-desc">Mencocokkan profilmu dengan jutaan kombinasi warna untuk menemukan undertone sejatimu.</p>
+    </div>
+
+    <!-- ═══════════════════════════════
+         LANGKAH KUIS (PERTANYAAN)
+         ═══════════════════════════════ -->
+    <div class="step-section" *ngIf="!showIntro && !showResult && !showRecommendation && !isCalculating">
+      <div class="question-header">
+        <div class="q-icon-wrap">
+          <ion-icon [name]="questions[currentQuestionIndex].icon"></ion-icon>
+        </div>
+        <h1 class="step-title">{{ questions[currentQuestionIndex].title }}</h1>
+        <p class="step-desc">{{ questions[currentQuestionIndex].desc }}</p>
+      </div>
+
+      <div class="options-list">
+        <div class="opt-card" *ngFor="let opt of questions[currentQuestionIndex].options"
+             (click)="selectOption(opt.id)">
+          
+          <div class="opt-colors" *ngIf="opt.colors && opt.colors.length > 0">
+            <div class="opt-dot" *ngFor="let c of opt.colors" [style.background]="c"></div>
+          </div>
+
+          <div class="opt-text">
+            <h3>{{ opt.label }}</h3>
+            <p>{{ opt.subLabel }}</p>
+          </div>
+
+          <ion-icon name="chevron-forward-outline" class="opt-arrow"></ion-icon>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         HASIL ANALISIS (RESULT)
+         ═══════════════════════════════ -->
+    <div class="step-section result-section" *ngIf="showResult && !showRecommendation && currentUndertoneData as d">
+      <p class="step-kicker" style="color:#C1436D;">ANALISIS SELESAI</p>
+      <h1 class="step-title">Hasil<br><span class="text-rose">Analisismu</span></h1>
+
+      <!-- Hero Card -->
+      <div class="result-hero-card" [style.background]="d.heroGradient">
+        <div class="rhc-label">{{ d.label }}</div>
+        <div class="rhc-tagline">{{ d.tagline }}</div>
+        <div class="rhc-badges">
+          <span class="badge-pill" *ngFor="let b of d.badges">{{ b }}</span>
+        </div>
+      </div>
+
+      <!-- Deskripsi -->
+      <div class="result-desc-card soft-card">
+        <p>{{ d.desc }}</p>
+        <div class="tips-mini-grid">
+          <div class="tmg-item">
+            <ion-icon name="color-wand" [style.color]="d.accentColor"></ion-icon>
+            <span class="tmg-lbl">PAKAIAN</span>
+            <span class="tmg-val">{{ d.outfit.slice(0,2).join(', ') }}</span>
+          </div>
+          <div class="tmg-item">
+            <ion-icon name="diamond" [style.color]="d.accentColor"></ion-icon>
+            <span class="tmg-lbl">PERHIASAN</span>
+            <span class="tmg-val">{{ d.jewelry }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Palet Warna -->
+      <h3 class="sub-heading">Palet Warna Kamu</h3>
+      <div class="palette-row">
+        <div class="pal-item" *ngFor="let p of d.paletteColors">
+          <div class="pal-circle" [style.background]="p.hex"></div>
+          <span class="pal-name">{{ p.name }}</span>
+        </div>
+      </div>
+
+      <!-- Foto Inspirasi -->
+      <div class="inspo-card">
+        <img [src]="d.imgUrl" alt="Inspirasi" class="inspo-img">
+        <div class="inspo-overlay">
+          <span class="inspo-kicker">INSPIRASI VISUAL</span>
+          <span class="inspo-title">{{ d.label }}</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" [style.background]="d.heroGradient" (click)="goToRecommendations()">
+        Lihat Rekomendasi Warna →
+      </button>
+    </div>
+
+    <!-- ═══════════════════════════════
+         REKOMENDASI PERSONAL
+         ═══════════════════════════════ -->
+    <div class="step-section" *ngIf="showRecommendation && currentUndertoneData as d">
+      <p class="step-kicker">REKOMENDASI PERSONAL</p>
+      <h1 class="step-title">Panduan<br><span class="text-rose">Warnamu</span></h1>
+      <p class="step-desc">Berdasarkan <strong>{{ d.label }}</strong>, berikut kurasi warna terbaik untukmu.</p>
+
+      <!-- Cushion -->
+      <div class="rec-block soft-card">
+        <div class="rec-header">
+          <ion-icon name="sparkles-outline" [style.color]="d.accentColor"></ion-icon>
+          <h3>Cushion</h3>
+        </div>
+        <div class="rec-chips">
+          <span class="rec-chip" *ngFor="let c of d.cushion">{{ c }}</span>
+        </div>
+      </div>
+
+      <!-- Pakaian -->
+      <div class="rec-block soft-card">
+        <div class="rec-header">
+          <ion-icon name="shirt-outline" [style.color]="d.accentColor"></ion-icon>
+          <h3>Warna Pakaian</h3>
+        </div>
+        <div class="rec-chips">
+          <span class="rec-chip" *ngFor="let o of d.outfit">{{ o }}</span>
+        </div>
+      </div>
+
+      <!-- Lipstik -->
+      <div class="rec-block soft-card">
+        <div class="rec-header">
+          <ion-icon name="color-palette-outline" [style.color]="d.accentColor"></ion-icon>
+          <h3>Lipstik</h3>
+        </div>
+        <div class="makeup-list">
+          <div class="makeup-item" *ngFor="let l of d.lipstick">
+            <div class="makeup-dot" [style.background]="l.color"></div>
+            <span>{{ l.name }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blush -->
+      <div class="rec-block soft-card">
+        <div class="rec-header">
+          <ion-icon name="sparkles-outline" [style.color]="d.accentColor"></ion-icon>
+          <h3>Blush On</h3>
+        </div>
+        <div class="makeup-list">
+          <div class="makeup-item" *ngFor="let b of d.blush">
+            <div class="makeup-dot" [style.background]="b.color"></div>
+            <span>{{ b.name }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hijab -->
+      <div class="rec-block soft-card" style="background:#EAF0E6;">
+        <div class="rec-header">
+          <ion-icon name="leaf-outline" [style.color]="d.accentColor"></ion-icon>
+          <h3>Warna Hijab</h3>
+        </div>
+        <div class="rec-chips">
+          <span class="rec-chip" *ngFor="let h of d.hijab">{{ h }}</span>
+        </div>
+      </div>
+
+      <!-- Perhiasan -->
+      <div class="rec-block soft-card" [style.background]="d.accentColor + '18'">
+        <div class="rec-header">
+          <ion-icon name="diamond-outline" [style.color]="d.accentColor"></ion-icon>
+          <h3>Perhiasan Terbaik</h3>
+        </div>
+        <div class="jewelry-chip" [style.border-color]="d.accentColor">
+          <ion-icon name="star" [style.color]="d.accentColor"></ion-icon>
+          <span [style.color]="d.accentColor">{{ d.jewelry }}</span>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <button class="btn-primary" [style.background]="d.heroGradient" (click)="finishAnalysis()"
+              style="margin-top:8px; box-shadow: 0 10px 20px rgba(193,67,109,0.25);">
+        Selesai &amp; Kembali ke Beranda
+      </button>
+      <button class="btn-outline" (click)="resetAll()">
+        <ion-icon name="refresh-outline"></ion-icon> Ulangi Kuis
+      </button>
+    </div>
+
+  </div>
+</ion-content>

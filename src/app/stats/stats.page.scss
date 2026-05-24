@@ -1,0 +1,287 @@
+/* =====================
+   SUMMARY CARD
+   ===================== */
+.summary-card {
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.summary-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summary-icon {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, #C1436D, #E25B81);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon {
+    font-size: 26px;
+    color: white;
+  }
+}
+
+.summary-info {
+  flex: 1;
+}
+
+.summary-label {
+  font-size: 12px;
+  color: var(--tm-text-muted);
+  margin: 0 0 4px;
+  font-weight: 500;
+}
+
+.summary-count {
+  font-family: var(--tm-font-heading);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--tm-text-main);
+  margin: 0;
+}
+
+/* =====================
+   UNDERTONE STATS
+   ===================== */
+.undertone-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ut-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ut-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ut-info {
+  flex: 1;
+}
+
+.ut-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #444;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ut-bar-wrap {
+  height: 5px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.ut-bar {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+.ut-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tm-text-muted);
+  min-width: 20px;
+  text-align: right;
+}
+
+/* =====================
+   LAST RESULT CARD
+   ===================== */
+.last-result-card {
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.lr-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #C1436D;
+  letter-spacing: 0.5px;
+}
+
+.lr-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lr-undertone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.lr-dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.lr-name {
+  font-family: var(--ion-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tm-text-main);
+  margin: 0 0 4px;
+}
+
+.lr-date {
+  font-size: 11px;
+  color: var(--tm-text-muted);
+  margin: 0;
+}
+
+.lr-palette {
+  display: flex;
+  gap: 4px;
+  margin-left: 12px;
+}
+
+.lr-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* =====================
+   HISTORY LIST
+   ===================== */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-card {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.h-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+}
+
+.h-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.h-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.h-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.h-mode {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tm-text-main);
+}
+
+.h-date {
+  font-size: 11px;
+  color: var(--tm-text-muted);
+}
+
+.h-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.h-palette {
+  display: flex;
+  gap: 3px;
+}
+
+.hp-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+
+.h-chevron {
+  font-size: 16px;
+  color: #D0C0C5;
+}
+
+/* =====================
+   EMPTY STATE
+   ===================== */
+.empty-state {
+  padding: 40px 24px;
+  text-align: center;
+
+  h3 {
+    font-size: 20px;
+    margin: 16px 0 8px;
+    color: var(--tm-text-main);
+  }
+
+  p {
+    font-size: 14px;
+    color: var(--tm-text-muted);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+}
+
+.empty-icon {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, #FDF0F3, #FFE4EC);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+
+  ion-icon {
+    font-size: 36px;
+    color: var(--ion-color-primary);
+  }
+}

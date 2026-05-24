@@ -1,0 +1,103 @@
+<ion-content [fullscreen]="true">
+  <div class="page-container">
+
+    <!-- Header Section -->
+    <div class="profile-header">
+      <div class="avatar-wrap">
+        <img src="https://ui-avatars.com/api/?name={{ userName }}&background=C1436D&color=fff&size=128" alt="Avatar">
+      </div>
+      <h1 class="user-name">
+        {{ userName }}
+        <ion-icon name="create-outline" class="edit-icon" (click)="editName()"></ion-icon>
+      </h1>
+      <p class="user-kicker">Profil Estetika Warna</p>
+    </div>
+
+    <ng-container *ngIf="stats && stats.gamesHistory.length > 0; else noData">
+      <ng-container *ngIf="getDominantUndertone() as dom">
+        
+        <!-- Paspor Warna (Color Passport) -->
+        <div class="passport-card" [style.borderColor]="dom.color">
+          <div class="pp-header" [style.background]="dom.color + '18'">
+            <ion-icon name="finger-print-outline" [style.color]="dom.color"></ion-icon>
+            <span class="pp-title" [style.color]="dom.color">PASPOR WARNA PRIBADI</span>
+          </div>
+          
+          <div class="pp-body">
+            <h2 class="pp-undertone">{{ dom.label }}</h2>
+            <div class="pp-season">Musim: <strong>{{ dom.seasonLabel }}</strong></div>
+            <p class="pp-desc">{{ dom.desc }}</p>
+
+            <!-- Best Colors -->
+            <div class="color-list-section">
+              <h4 class="cls-title">
+                <ion-icon name="checkmark-circle" color="success"></ion-icon> Warna Penolong (Best)
+              </h4>
+              <div class="chip-container">
+                <span class="chip-best" *ngFor="let c of dom.bestColors">{{ c }}</span>
+              </div>
+            </div>
+
+            <!-- Avoid Colors -->
+            <div class="color-list-section">
+              <h4 class="cls-title">
+                <ion-icon name="close-circle" color="danger"></ion-icon> Hindari / Hati-hati
+              </h4>
+              <div class="chip-container">
+                <span class="chip-avoid" *ngFor="let c of dom.avoidColors">{{ c }}</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Beauty Notes (Catatan Belanja) -->
+        <div class="notes-card soft-card">
+          <div class="notes-header">
+            <div class="nh-left">
+              <ion-icon name="journal-outline"></ion-icon>
+              <h3>Catatan Belanja</h3>
+            </div>
+            <ion-icon 
+              [name]="isEditingNotes ? 'checkmark-outline' : 'create-outline'" 
+              class="edit-icon-btn" 
+              (click)="toggleEditNotes()">
+            </ion-icon>
+          </div>
+          
+          <p class="notes-subtitle">Simpan kode foundation atau warna favoritmu di sini agar tidak lupa saat belanja.</p>
+          
+          <div class="notes-content" *ngIf="!isEditingNotes">
+            {{ stats.beautyNotes }}
+          </div>
+          
+          <div class="notes-editor" *ngIf="isEditingNotes">
+            <textarea [(ngModel)]="tempNotes" rows="5" placeholder="Tulis catatan kosmetikmu di sini..."></textarea>
+            <button class="btn-primary" (click)="toggleEditNotes()">Simpan Catatan</button>
+          </div>
+        </div>
+
+      </ng-container>
+    </ng-container>
+
+    <!-- Empty State -->
+    <ng-template #noData>
+      <div class="empty-state">
+        <div class="es-icon">
+          <ion-icon name="id-card-outline"></ion-icon>
+        </div>
+        <h3>Profil Kosong</h3>
+        <p>Kamu belum pernah melakukan analisis. Selesaikan kuis setidaknya 1 kali untuk membuka Paspor Warna dan Catatan Kecantikanmu.</p>
+      </div>
+    </ng-template>
+
+    <!-- Danger Zone -->
+    <div class="danger-zone">
+      <button class="btn-danger" (click)="resetProgress()">
+        <ion-icon name="trash-outline"></ion-icon>
+        Hapus Semua Data
+      </button>
+    </div>
+
+  </div>
+</ion-content>

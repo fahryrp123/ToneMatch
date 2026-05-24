@@ -1,0 +1,104 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="transparent-toolbar">
+    <ion-title class="page-title">Riwayat Analisis</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="clearHistory()" *ngIf="stats && stats.gamesHistory.length > 0">
+        <ion-icon slot="icon-only" name="trash-outline" color="medium"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Latar Belakang Orbs -->
+  <div class="bg-orbs">
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+
+  <div class="content-wrapper" *ngIf="stats">
+
+    <!-- Kartu Ringkasan Analisis -->
+    <div class="glass-card summary-card">
+      <div class="summary-header">
+        <div class="summary-icon">
+          <ion-icon name="analytics"></ion-icon>
+        </div>
+        <div class="summary-info">
+          <p class="summary-label">Total Analisis</p>
+          <h2 class="summary-count">{{ stats.totalGames }}</h2>
+        </div>
+      </div>
+
+      <!-- Undertone Terbanyak -->
+      <div class="undertone-stats" *ngIf="stats.totalGames > 0">
+        <div class="ut-item" *ngFor="let ut of undertoneBreakdown">
+          <div class="ut-color" [style.background]="ut.color"></div>
+          <div class="ut-info">
+            <span class="ut-name">{{ ut.label }}</span>
+            <div class="ut-bar-wrap">
+              <div class="ut-bar" [style.width.%]="ut.percentage" [style.background]="ut.color"></div>
+            </div>
+          </div>
+          <span class="ut-count">{{ ut.count }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Undertone Terakhir -->
+    <div class="glass-card last-result-card" *ngIf="stats.gamesHistory.length > 0">
+      <div class="lr-header">
+        <ion-icon name="star" style="color: #C1436D; font-size: 18px;"></ion-icon>
+        <span>Analisis Terakhir</span>
+      </div>
+      <div class="lr-body">
+        <div class="lr-undertone">
+          <div class="lr-dot" [style.background]="getUndertoneColor(stats.gamesHistory[0].undertone)"></div>
+          <div>
+            <h3 class="lr-name">{{ getUndertoneName(stats.gamesHistory[0].undertone) }}</h3>
+            <p class="lr-date">{{ stats.gamesHistory[0].date | date:'d MMMM yyyy, HH:mm' }}</p>
+          </div>
+        </div>
+        <div class="lr-palette">
+          <div class="lr-swatch" *ngFor="let c of getUndertoneColors(stats.gamesHistory[0].undertone)" [style.background]="c"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Riwayat Analisis -->
+    <h2 class="section-title">Semua Riwayat</h2>
+
+    <div class="history-list" *ngIf="stats.gamesHistory.length > 0">
+      <div class="glass-card history-card" *ngFor="let game of stats.gamesHistory; let i = index">
+        <div class="h-left">
+          <div class="h-icon" [style.background]="getUndertoneColor(game.undertone) + '22'">
+            <div class="h-dot" [style.background]="getUndertoneColor(game.undertone)"></div>
+          </div>
+          <div class="h-info">
+            <span class="h-mode">{{ getUndertoneName(game.undertone) }}</span>
+            <span class="h-date">{{ game.date | date:'d MMM yyyy' }} · {{ game.date | date:'HH:mm' }}</span>
+          </div>
+        </div>
+        <div class="h-right">
+          <div class="h-palette">
+            <div class="hp-swatch" *ngFor="let c of getUndertoneColors(game.undertone)" [style.background]="c"></div>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="h-chevron"></ion-icon>
+        </div>
+      </div>
+    </div>
+
+    <!-- State Kosong -->
+    <div class="empty-state glass-card" *ngIf="stats.gamesHistory.length === 0">
+      <div class="empty-icon">
+        <ion-icon name="color-palette-outline"></ion-icon>
+      </div>
+      <h3>Belum Ada Riwayat</h3>
+      <p>Lakukan analisis warna kulitmu untuk melihat riwayat di sini.</p>
+      <a class="btn-primary" style="display: block; text-align: center; text-decoration: none;" routerLink="/play">
+        Mulai Analisis Pertama
+      </a>
+    </div>
+
+  </div>
+</ion-content>

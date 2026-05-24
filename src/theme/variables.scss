@@ -1,2 +1,44 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+// TonMatch Aesthetic Skin Theme
+
+:root {
+  // Primary - Deep Rose/Burgundy
+  --ion-color-primary: #C1436D;
+  --ion-color-primary-rgb: 193, 67, 109;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #A83A5F;
+  --ion-color-primary-tint: #C7567C;
+
+  // Secondary - Soft Rose
+  --ion-color-secondary: #E58C96;
+  --ion-color-secondary-rgb: 229, 140, 150;
+  --ion-color-secondary-contrast: #000000;
+  --ion-color-secondary-contrast-rgb: 0, 0, 0;
+
+  // Background
+  --ion-background-color: #FAF8F5;
+  --ion-background-color-rgb: 250, 248, 245;
+  
+  --ion-text-color: #2D2A26;
+  --ion-text-color-rgb: 45, 42, 38;
+
+  // Font
+  --ion-font-family: 'DM Sans', sans-serif;
+  --tm-font-heading: 'Playfair Display', serif;
+
+  // Custom TonMatch Palette
+  --tm-bg-main: #FAF8F5;
+  --tm-bg-card: #FFFFFF;
+  --tm-text-main: #1D1B20;
+  --tm-text-muted: #79747E;
+  --tm-border-light: rgba(0, 0, 0, 0.05);
+  
+  --tm-card-radius: 28px;
+  --tm-shadow-soft: 0 8px 30px rgba(0,0,0,0.04);
+}
+
+// Enforce Light Mode styles
+body {
+  background-color: var(--tm-bg-main);
+  color: var(--tm-text-main);
+}

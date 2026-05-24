@@ -1,37 +1,328 @@
 /*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
+ * App Global CSS for TonMatch (Penganalisis Warna Kulit)
  */
-
-/* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
-
-/* Basic CSS for apps built with Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
-
-/* Optional CSS utils that can be commented out */
 @import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--tm-bg-main);
+  font-family: var(--ion-font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings */
+h1,
+h2,
+h3 {
+  font-family: var(--tm-font-heading);
+  color: var(--tm-text-main);
+  margin-top: 0;
+}
+
+/* Soft Cards */
+.soft-card {
+  background: var(--tm-bg-card);
+  border-radius: var(--tm-card-radius);
+  padding: 24px;
+  box-shadow: var(--tm-shadow-soft);
+  margin-bottom: 20px;
+}
+
+/* Primary Button */
+.btn-primary {
+  width: 100%;
+  background: var(--ion-color-primary);
+  color: white;
+  border: none;
+  padding: 18px;
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--ion-font-family);
+  box-shadow: 0 8px 20px rgba(193, 67, 109, 0.25);
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+  box-shadow: 0 4px 10px rgba(193, 67, 109, 0.15);
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background: #8A4E5C;
+}
+
+/* Layout Utilities */
+.page-container {
+  padding: 24px 20px;
+  padding-top: calc(env(safe-area-inset-top) + 24px);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 110px);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: var(--ion-font-family);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+}
+
+.text-muted {
+  color: var(--tm-text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.text-rose {
+  color: var(--ion-color-primary);
+}
+
+/* =====================
+   CUSTOM TAB BAR
+   ===================== */
+ion-tab-bar {
+  --background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.06);
+  padding-bottom: env(safe-area-inset-bottom);
+  height: 80px;
+  border-radius: 28px 28px 0 0;
+}
+
+ion-tab-button {
+  --color: #B0A0A8;
+  --color-selected: var(--ion-color-primary);
+  transition: all 0.25s ease;
+
+  ion-icon {
+    font-size: 22px;
+    transition: transform 0.2s ease;
+  }
+
+  ion-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    margin-top: 4px;
+  }
+}
+
+ion-tab-button.tab-selected ion-icon {
+  transform: scale(1.1);
+}
+
+/* Top App Bar */
+.top-app-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.brand-logotype {
+  font-family: var(--tm-font-heading);
+  font-weight: 700;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #5B2F3D;
+  font-style: italic;
+
+  ion-icon {
+    color: var(--ion-color-primary);
+    font-size: 22px;
+  }
+}
+
+/* =====================
+   ANIMASI
+   ===================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scan {
+  0% {
+    top: 0%;
+  }
+
+  100% {
+    top: 96%;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Silk Background for Splash */
+.bg-silk {
+  background: linear-gradient(135deg, #F5E6E0 0%, #EDD8CF 30%, #F5ECE8 50%, #DCC4BB 100%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* =====================
+   GLASS CARD (untuk Stats & Profile)
+   ===================== */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #C1436D, #E25B81);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, #C1436D, #E25B81);
+}
+
+/* Content Wrapper (Stats & Profile) */
+.content-wrapper {
+  padding: 16px 20px;
+  padding-top: calc(env(safe-area-inset-top) + 8px);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 110px);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Transparent Toolbar */
+.transparent-toolbar {
+  --background: transparent;
+  --border-color: transparent;
+}
+
+/* Page Title */
+.page-title {
+  font-family: var(--tm-font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--tm-text-main);
+  font-style: italic;
+}
+
+/* Orbs Background */
+.bg-orbs {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.15;
+
+    &:nth-child(1) {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, #C1436D, transparent);
+      top: -100px;
+      right: -80px;
+    }
+
+    &:nth-child(2) {
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, #E58C96, transparent);
+      bottom: 100px;
+      left: -80px;
+    }
+  }
+}
+
+/* Step container pada Play page */
+.step-container {
+  animation: fadeIn 0.4s ease-out;
+}
